@@ -76,7 +76,7 @@
                     </p>
                     <p class="text text-md text-muted mb-xl">
                         I make it, and my company, JOEL SCHNORENBERGER DE
-                        SOUZA-ME, operates it.
+                        <span class="nowrap">SOUZA-ME</span>, operates it.
                     </p>
                     <!-- When the stores accept Keeptune, change these two links and the paragraph below them. -->
                     <ul class="list-inline mb-md">
@@ -98,7 +98,8 @@
                     <p class="text text-muted mb-xl">
                         Keeptune is not in the browser stores yet. For now, both
                         buttons open the install steps on GitHub, and you need
-                        Node.js to build it. While Spotify reviews the app, only
+                        Node.js to build it. Firefox removes it when you close
+                        the browser. Until Spotify approves the app, only
                         accounts on a short test list can save songs.
                     </p>
                 </header>
@@ -124,8 +125,11 @@
                         if (
                             matchMedia("(prefers-reduced-motion: no-preference)")
                                 .matches
-                        )
-                            document.getElementById("demo").autoplay = true;
+                        ) {
+                            const demo = document.getElementById("demo");
+                            demo.autoplay = true;
+                            demo.load();
+                        }
                     </script>
                     <figcaption id="demo-caption" class="text text-muted">
                         A song plays on a web radio. One click on the button
@@ -173,7 +177,7 @@
                         </li>
                         <li>
                             To disconnect Spotify, click the Keeptune icon in the
-                            browser. This deletes your login from the browser.
+                            browser and then "Disconnect Spotify". This deletes your login from the browser.
                         </li>
                         <li>
                             The radio must show the song name on the page or in
@@ -214,8 +218,9 @@
         </main>
         <footer class="container container-narrow footer">
             <p class="text text-sm text-muted">
-                JOEL SCHNORENBERGER DE SOUZA-ME · CNPJ 30.842.602/0001-57 ·
-                Teutônia, RS, Brazil ·
+                JOEL SCHNORENBERGER DE <span class="nowrap">SOUZA-ME ·</span>
+                <span class="nowrap">CNPJ 30.842.602/0001-57 ·</span>
+                <span class="nowrap">Teutônia, RS, Brazil ·</span>
                 <a class="link" href="mailto:me@joelsouza.com"
                     >me@joelsouza.com</a
                 >
