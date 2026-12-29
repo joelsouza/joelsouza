@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"net/http"
+	"strings"
 )
 
 func main() {
@@ -10,14 +11,15 @@ func main() {
 	fs := http.FileServer(http.Dir("static"))
 	http.Handle("/static/", http.StripPrefix("/static/", fs))
 
-	// Serve static pages
+	// Serve static pages. Paths have no trailing slash, so "" is the home page.
 	pages := map[string]string{
-		"/":     "./index.html",
-		"/uses": "./uses.html",
+		"":                           "./index.html",
+		"/uses":                      "./uses.html",
+		"/projects/keeptune/privacy": "./keeptune-privacy.html",
 	}
 
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		if file, ok := pages[r.URL.Path]; ok {
+		if file, ok := pages[strings.TrimSuffix(r.URL.Path, "/")]; ok {
 			http.ServeFile(w, r, file)
 			return
 		}
