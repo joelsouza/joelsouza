@@ -73,6 +73,15 @@
                     <div class="code-block mb-md">
                         <div class="code-head">
                             <span>Commands</span>
+                            <span class="code-status" role="status"></span>
+                            <button
+                                class="code-copy"
+                                type="button"
+                                aria-label="Copy the commands"
+                                hidden
+                            >
+                                Copy
+                            </button>
                         </div>
                         <pre
                             class="code"
@@ -93,6 +102,15 @@ docker run -p 5001:5001 insightface-api</code></pre>
                     <div class="code-block mb-md">
                         <div class="code-head">
                             <span>Request</span>
+                            <span class="code-status" role="status"></span>
+                            <button
+                                class="code-copy"
+                                type="button"
+                                aria-label="Copy the request"
+                                hidden
+                            >
+                                Copy
+                            </button>
                         </div>
                         <pre
                             class="code"
@@ -246,5 +264,31 @@ docker run -p 5001:5001 insightface-api</code></pre>
                 </section>
             </article>
         </main>
+        <script>
+            // The copy buttons stay hidden when the clipboard is not available.
+            if (navigator.clipboard?.writeText) {
+                for (const button of document.querySelectorAll(".code-copy")) {
+                    const block = button.closest(".code-block");
+                    const code = block.querySelector("code");
+                    const status = block.querySelector(".code-status");
+                    let timer;
+                    button.hidden = false;
+                    button.addEventListener("click", async () => {
+                        clearTimeout(timer);
+                        status.textContent = "";
+                        try {
+                            await navigator.clipboard.writeText(code.textContent);
+                            status.textContent = "Copied";
+                        } catch {
+                            status.textContent = "Copy failed";
+                        }
+                        clearTimeout(timer);
+                        timer = setTimeout(() => {
+                            status.textContent = "";
+                        }, 3000);
+                    });
+                }
+            }
+        </script>
     </body>
 </html>

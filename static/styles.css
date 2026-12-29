@@ -239,7 +239,8 @@
         font-size: 0.8125rem;
     }
 
-    .code:focus-visible {
+    .code:focus-visible,
+    .code-copy:focus-visible {
         outline: 2px solid var(--color-text);
         outline-offset: -2px;
     }
@@ -267,6 +268,27 @@
         min-block-size: 2.75rem;
         padding-inline-start: var(--space-md);
         font-size: var(--text-base);
+    }
+
+    .code-status {
+        margin-inline-start: auto;
+    }
+
+    .code-copy {
+        min-inline-size: 2.75rem;
+        min-block-size: 2.75rem;
+        padding-inline: var(--space-md);
+        border: 0;
+        background: none;
+        font: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.3em;
+        cursor: pointer;
+        transition: color var(--transition);
+    }
+
+    .code-copy[hidden] {
+        display: none;
     }
 
     .code {
@@ -317,10 +339,14 @@
     }
 
     .code-head,
+    .code-copy,
     .code-block-output .code {
         color: var(--color-text-muted);
     }
 
+    .code-copy:hover,
+    .code-copy:focus-visible,
+    .code-status,
     .code-key {
         color: var(--color-text);
     }
