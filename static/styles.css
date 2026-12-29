@@ -159,6 +159,10 @@
         gap: var(--space-md);
     }
 
+    .list-center {
+        justify-content: center;
+    }
+
     .list-stack {
         display: flex;
         flex-direction: column;
@@ -223,7 +227,6 @@
         font-size: var(--text-lg);
         line-height: 1.1;
         text-decoration: none;
-        transition: border-color var(--transition);
     }
 
     .badge small {
@@ -264,10 +267,6 @@
         border-color: var(--color-text-muted);
         background-color: #000;
         color: var(--color-text);
-    }
-
-    .badge:hover {
-        border-color: var(--color-text);
     }
 
     .link-light {
