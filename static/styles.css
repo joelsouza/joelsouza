@@ -212,26 +212,27 @@
         text-transform: uppercase;
     }
 
-    .logo-link {
+    .badge {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-inline-size: 11.5rem;
+        padding: 0.625rem var(--space-md) 0.625rem 0.75rem;
+        border: 1px solid;
+        border-radius: 8px;
+        font-size: var(--text-lg);
+        line-height: 1.1;
+        text-decoration: none;
+        transition: border-color var(--transition);
+    }
+
+    .badge small {
         display: block;
-        transition: transform var(--transition);
+        margin-block-end: 0.2rem;
+        font-size: 0.8125rem;
     }
 
-    .logo-link > img {
-        display: block;
-    }
-
-    .logo-link:hover {
-        transform: translateY(-3px);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .logo-link:hover {
-            transform: none;
-        }
-    }
-
-    .logo-link:focus-visible,
+    .badge:focus-visible,
     .media:focus-visible {
         outline: 2px solid var(--color-text);
         outline-offset: 2px;
@@ -257,6 +258,16 @@
     .link:hover,
     .link:focus-visible {
         color: var(--color-text);
+    }
+
+    .badge {
+        border-color: var(--color-text-muted);
+        background-color: #000;
+        color: var(--color-text);
+    }
+
+    .badge:hover {
+        border-color: var(--color-text);
     }
 
     .link-light {
