@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="dark" />
+        <title>InsightFace API – Joel Souza</title>
+        <meta
+            name="description"
+            content="InsightFace API is a REST API in Python. Send an image and get the faces in it, each with a 512-dimensional embedding."
+        />
+        <meta name="author" content="Joel Souza" />
+        <link
+            rel="canonical"
+            href="https://joelsouza.com/projects/insightface-api"
+        />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "@id": "https://joelsouza.com/projects/insightface-api#code",
+                        "name": "InsightFace API",
+                        "description": "REST API that finds the faces in an image and returns a 512-dimensional embedding for each one.",
+                        "url": "https://joelsouza.com/projects/insightface-api",
+                        "codeRepository": "https://github.com/joelsouza/insightface-api",
+                        "programmingLanguage": "Python",
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://joelsouza.com/#joel",
+                            "name": "Joel Souza",
+                            "url": "https://joelsouza.com/"
+                        }
+                    }
+                ]
+            }
+        </script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Lekton:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/static/styles.css?v=6" />
+    </head>
+    <body>
+        <main class="container container-narrow">
+            <a class="link back-link mb-xl" href="/">Home</a>
+            <article>
+                <header class="section">
+                    <p class="label mb-md">/projects/insightface-api</p>
+                    <h1 class="title title-xl mb-md">InsightFace API</h1>
+                    <p class="text text-md mb-md">
+                        A REST API in Python. Send an image and get the faces in
+                        it, each with a 512-dimensional embedding that you can
+                        use to compare faces.
+                    </p>
+                    <p class="text text-md mb-3xl">
+                        <a
+                            class="link link-light"
+                            href="https://github.com/joelsouza/insightface-api"
+                            >Source code on GitHub</a
+                        >
+                    </p>
+                </header>
+
+                <section class="stagger-in">
+                    <h2 class="title title-lg mb-md">Run it</h2>
+                    <p class="text text-md mb-md">
+                        You need Git and Docker. The build downloads the models.
+                    </p>
+                    <pre
+                        class="code mb-md"
+                        tabindex="0"
+                        role="region"
+                        aria-label="Commands to run the API"
+                    ><code>git clone https://github.com/joelsouza/insightface-api
+cd insightface-api
+docker build -t insightface-api .
+docker run -p 5001:5001 insightface-api</code></pre>
+                    <p class="text text-md mb-3xl">
+                        The API listens on port 5001. <code>GET /health</code>
+                        returns 200 when the models are ready.
+                    </p>
+
+                    <h2 class="title title-lg mb-md">Call it</h2>
+                    <pre
+                        class="code mb-md"
+                        tabindex="0"
+                        role="region"
+                        aria-label="Example request"
+                    ><code>curl -F "image_file=@photo.jpg" \
+  http://localhost:5001/represent</code></pre>
+                    <p class="text text-md mb-md">
+                        The response has one item for each face. This one is
+                        shortened, and the values are only examples.
+                    </p>
+                    <pre
+                        class="code mb-md"
+                        tabindex="0"
+                        role="region"
+                        aria-label="Example response"
+                    ><code>{
+  "embeddings": [
+    {
+      "embedding": [0.123456, -0.456789, ...],
+      "bbox": [100, 150, 200, 300],
+      "keypoints": [[125.4, 210.8], ...],
+      "det_score": 0.89,
+      "gender": null,
+      "age": null
+    }
+  ],
+  "faces_detected": 1,
+  "processing_time_ms": 45.2,
+  "request_id": "1f0c9a7e"
+}</code></pre>
+                    <p class="text text-md mb-3xl">
+                        <code>bbox</code> is left, top, right, bottom.
+                        <code>keypoints</code> are the eyes, the nose and the
+                        corners of the mouth. Both are in pixels of the original
+                        image.
+                    </p>
+
+                    <h2 class="title title-lg mb-md">How it works</h2>
+                    <ol class="list-stack list-numbered text text-md mb-3xl">
+                        <li>
+                            It checks the type and size of the image before it
+                            decodes it.
+                        </li>
+                        <li>
+                            One model finds the faces. If it finds none, it tries
+                            again at a smaller size, because it can miss a face
+                            that fills the image.
+                        </li>
+                        <li>
+                            A second model turns each face into 512 numbers. All
+                            the faces in an image go through it in one call.
+                        </li>
+                    </ol>
+
+                    <h2 class="title title-lg mb-md">Design choices</h2>
+                    <ul class="list-stack text text-md mb-3xl">
+                        <li>
+                            Each ONNX session uses one thread. A pool of 4
+                            threads processes the images, so the pool size
+                            controls how many CPUs the models use.
+                        </li>
+                        <li>
+                            Up to 16 more requests can wait. After that, the API
+                            answers 503 with a <code>Retry-After</code> header
+                            right away.
+                        </li>
+                        <li>
+                            It can also download an image from a URL, but this is
+                            off until you list the hosts you trust. It accepts
+                            only HTTPS and refuses hosts that point to a private
+                            address.
+                        </li>
+                        <li>
+                            The Docker image includes the models, so nothing is
+                            downloaded at startup.
+                        </li>
+                    </ul>
+
+                    <h2 class="title title-lg mb-md">Good to know</h2>
+                    <ul class="list-stack text text-md mb-3xl">
+                        <li>
+                            It does not compare faces or store them. You do that
+                            in your own code, for example with cosine similarity.
+                        </li>
+                        <li>
+                            It has no login or API key. Do not put it on the open
+                            internet without your own access control.
+                        </li>
+                        <li>
+                            <code>gender</code> and <code>age</code> are always
+                            null for now. The API does not load the model that
+                            predicts them.
+                        </li>
+                        <li>
+                            It accepts JPEG, PNG, GIF, WebP and BMP, up to 16 MB
+                            by default.
+                        </li>
+                        <li>
+                            A face embedding can help identify a person, so treat
+                            it as sensitive data.
+                        </li>
+                        <li>
+                            The models are from the InsightFace
+                            <code>buffalo_l</code> package. InsightFace provides
+                            them
+                            <a
+                                class="link link-inline link-light"
+                                href="https://github.com/deepinsight/insightface#license"
+                                >for non-commercial research only</a
+                            >.
+                        </li>
+                        <li>The code of this API has no license file yet.</li>
+                    </ul>
+
+                    <h2 class="title title-lg mb-md">Links</h2>
+                    <ul class="list-stack text text-md mb-xl">
+                        <li>
+                            <a
+                                class="link link-light"
+                                href="https://github.com/joelsouza/insightface-api"
+                                >Source code on GitHub</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                class="link link-light"
+                                href="https://github.com/deepinsight/insightface"
+                                >InsightFace, the library it uses</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                class="link link-light"
+                                href="mailto:me@joelsouza.com"
+                                >me@joelsouza.com</a
+                            >
+                        </li>
+                    </ul>
+                    <p class="text text-muted">
+                        This project is not made or endorsed by InsightFace.
+                    </p>
+                </section>
+            </article>
+        </main>
+    </body>
+</html>
