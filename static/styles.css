@@ -8,6 +8,7 @@
         --color-border: hsl(120 4% 26%);
 
         --font-family: "Lekton", Verdana, Geneva, sans-serif;
+        --text-sm: 0.875rem;
         --text-base: 1rem;
         --text-lg: 1.25rem;
         --text-xl: 1.5rem;
@@ -132,6 +133,10 @@
         font-size: var(--text-lg);
     }
 
+    .text-sm {
+        font-size: var(--text-sm);
+    }
+
     .link {
         display: inline-block;
         text-decoration: none;
@@ -192,6 +197,11 @@
         font-size: 0.75rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
+    }
+
+    .footer {
+        padding-block: var(--space-xl);
+        text-wrap: pretty;
     }
 }
 

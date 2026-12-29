@@ -40,7 +40,25 @@
                         "name": "Joel Souza",
                         "inLanguage": "en",
                         "about": { "@id": "https://joelsouza.com/#joel" },
-                        "author": { "@id": "https://joelsouza.com/#joel" }
+                        "author": { "@id": "https://joelsouza.com/#joel" },
+                        "publisher": {
+                            "@id": "https://joelsouza.com/#organization"
+                        }
+                    },
+                    {
+                        "@type": "Organization",
+                        "@id": "https://joelsouza.com/#organization",
+                        "name": "JOEL SCHNORENBERGER DE SOUZA-ME",
+                        "legalName": "JOEL SCHNORENBERGER DE SOUZA-ME",
+                        "taxID": "30.842.602/0001-57",
+                        "url": "https://joelsouza.com/",
+                        "email": "me@joelsouza.com",
+                        "address": {
+                            "@type": "PostalAddress",
+                            "addressLocality": "Teutônia",
+                            "addressRegion": "RS",
+                            "addressCountry": "BR"
+                        }
                     }
                 ]
             }
@@ -51,7 +69,7 @@
             href="https://fonts.googleapis.com/css2?family=Lekton:wght@400;700&display=swap"
             rel="stylesheet"
         />
-        <link rel="stylesheet" href="/static/styles.css" />
+        <link rel="stylesheet" href="/static/styles.css?v=2" />
         <script
             async
             src="https://www.googletagmanager.com/gtag/js?id=UA-38229555-1"
@@ -102,5 +120,14 @@
                 </section>
             </article>
         </main>
+        <footer class="container container-wide footer">
+            <p class="text text-sm text-muted">
+                JOEL SCHNORENBERGER DE SOUZA-ME · CNPJ 30.842.602/0001-57 ·
+                Teutônia, RS, Brazil ·
+                <a class="link" href="mailto:me@joelsouza.com"
+                    >me@joelsouza.com</a
+                >
+            </p>
+        </footer>
     </body>
 </html>
