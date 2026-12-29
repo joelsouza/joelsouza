@@ -1,0 +1,17 @@
+# Joel Souza
+
+> Software engineer from Brazil. Writing code since 2007, for media, education and drone racing.
+
+Contact: hire@joelsouza.com for work, me@joelsouza.com for the projects.
+
+## Projects
+
+- [Keeptune](https://joelsouza.com/projects/keeptune): Free browser extension for Chrome and Firefox. It saves the song playing on YouTube or web radio to your Spotify Liked Songs. It is not in the browser stores yet. Until Spotify approves the app, only accounts on a short test list can save songs.
+- [InsightFace API](https://joelsouza.com/projects/insightface-api): Self-hosted REST API in Python. Send an image and get the faces in it, each with a 512-dimensional embedding. It has no login or API key. The models are for non-commercial research only, and the code has no license file yet.
+
+## More
+
+- [Uses](https://joelsouza.com/uses): Hardware, software, languages and frameworks
+- [Keeptune: terms and privacy](https://joelsouza.com/projects/keeptune/privacy): In English and Portuguese
+- [GitHub](https://github.com/joelsouza)
+- [LinkedIn](https://www.linkedin.com/in/joel-ssouza/)

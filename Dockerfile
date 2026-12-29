@@ -20,7 +20,7 @@ WORKDIR /app
 
 # Copy the binary from builder
 COPY --from=builder /app/main .
-COPY *.html robots.txt sitemap.xml ./
+COPY *.html robots.txt sitemap.xml llms.txt ./
 COPY static/ static/
 
 EXPOSE 8090

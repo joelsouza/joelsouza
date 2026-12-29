@@ -21,7 +21,7 @@ func main() {
 	}
 
 	// Crawlers look for these files at the root.
-	for _, file := range []string{"robots.txt", "sitemap.xml"} {
+	for _, file := range []string{"robots.txt", "sitemap.xml", "llms.txt"} {
 		http.HandleFunc("/"+file, func(w http.ResponseWriter, r *http.Request) {
 			http.ServeFile(w, r, file)
 		})
