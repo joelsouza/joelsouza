@@ -20,27 +20,76 @@
                         "@type": "Person",
                         "@id": "https://joelsouza.com/#joel",
                         "name": "Joel Souza",
-                        "jobTitle": "Software Engineer",
-                        "description": "Brazilian software engineer building things since 2007",
                         "url": "https://joelsouza.com/",
+                        "jobTitle": "Software Engineer",
+                        "description": "Software engineer from Brazil. Writing code since 2007, for media, education and drone racing.",
                         "email": "hire@joelsouza.com",
-                        "nationality": "Brazilian",
+                        "nationality": {
+                            "@type": "Country",
+                            "name": "Brazil"
+                        },
                         "knowsAbout": [
                             "Software Engineering",
+                            "Ruby on Rails",
+                            "Go",
+                            "Node.js",
+                            "TypeScript",
+                            "Astro",
                             "Media",
                             "Education",
                             "Drone Racing"
                         ],
-                        "sameAs": ["https://www.linkedin.com/in/joel-ssouza/"]
+                        "sameAs": [
+                            "https://github.com/joelsouza",
+                            "https://www.linkedin.com/in/joel-ssouza/"
+                        ]
                     },
                     {
                         "@type": "WebSite",
                         "@id": "https://joelsouza.com/#website",
+                        "name": "Joel Souza",
+                        "url": "https://joelsouza.com/",
+                        "inLanguage": "en",
+                        "about": {
+                            "@id": "https://joelsouza.com/#joel"
+                        },
+                        "author": {
+                            "@id": "https://joelsouza.com/#joel"
+                        }
+                    },
+                    {
+                        "@type": "ProfilePage",
+                        "@id": "https://joelsouza.com/#webpage",
                         "url": "https://joelsouza.com/",
                         "name": "Joel Souza",
                         "inLanguage": "en",
-                        "about": { "@id": "https://joelsouza.com/#joel" },
-                        "author": { "@id": "https://joelsouza.com/#joel" }
+                        "dateModified": "2026-12-29",
+                        "isPartOf": {
+                            "@id": "https://joelsouza.com/#website"
+                        },
+                        "mainEntity": {
+                            "@id": "https://joelsouza.com/#joel"
+                        },
+                        "mentions": [
+                            {
+                                "@type": "SoftwareApplication",
+                                "@id": "https://joelsouza.com/projects/keeptune#app",
+                                "name": "Keeptune",
+                                "url": "https://joelsouza.com/projects/keeptune",
+                                "author": {
+                                    "@id": "https://joelsouza.com/#joel"
+                                }
+                            },
+                            {
+                                "@type": "SoftwareSourceCode",
+                                "@id": "https://joelsouza.com/projects/insightface-api#code",
+                                "name": "InsightFace API",
+                                "url": "https://joelsouza.com/projects/insightface-api",
+                                "author": {
+                                    "@id": "https://joelsouza.com/#joel"
+                                }
+                            }
+                        ]
                     }
                 ]
             }
