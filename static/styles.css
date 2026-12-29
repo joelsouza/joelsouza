@@ -283,6 +283,10 @@
         margin-block-end: var(--space-3xl);
     }
 
+    .nowrap {
+        white-space: nowrap;
+    }
+
     .stagger-in > * {
         animation: fade-up 500ms ease both;
     }
