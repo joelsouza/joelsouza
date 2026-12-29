@@ -20,6 +20,13 @@ func main() {
 		"/projects/keeptune/privacy": "./keeptune-privacy.html",
 	}
 
+	// Crawlers look for these files at the root.
+	for _, file := range []string{"robots.txt", "sitemap.xml"} {
+		http.HandleFunc("/"+file, func(w http.ResponseWriter, r *http.Request) {
+			http.ServeFile(w, r, file)
+		})
+	}
+
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if file, ok := pages[strings.TrimSuffix(r.URL.Path, "/")]; ok {
 			http.ServeFile(w, r, file)
