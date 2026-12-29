@@ -259,6 +259,11 @@
         font-size: var(--text-base);
     }
 
+    :not(pre) > code {
+        padding: 0.1em 0.3em;
+        white-space: nowrap;
+    }
+
     .footer {
         padding-block: var(--space-xl);
         text-wrap: pretty;
@@ -283,6 +288,10 @@
 
     .code {
         border-color: var(--color-border);
+        background-color: #000;
+    }
+
+    :not(pre) > code {
         background-color: #000;
     }
 
