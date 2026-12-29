@@ -1,6 +1,7 @@
 name: Build and Push Docker Image
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - develop
@@ -8,6 +9,7 @@ on:
 
 jobs:
   build:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
 
     steps:
@@ -31,13 +33,21 @@ jobs:
           push: true
           tags: ghcr.io/${{ github.repository_owner }}/${{ github.repository }}:latest
 
-      - name: Trigger Coolify Deployment
+  # Coolify already deploys main on push through its GitHub webhook.
+  redeploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Redeploy main on Coolify
+        shell: bash
         run: |
-          curl --silent --show-error --fail-with-body \
+          response=$(curl --silent --show-error --fail-with-body \
             --connect-timeout 10 \
             --retry 5 --retry-delay 5 --retry-connrefused \
-            --request GET \
-            --url 'https://coolify.uispace.co/api/v1/deploy?uuid=pg4g48wwwck8ck8koc0gs84o&force=false' \
-            --header "authorization: Bearer $COOLIFY_TOKEN"
+            --request POST \
+            --url 'https://coolify.uispace.co/api/v1/deploy?uuid=aosgwks08ckcg888swog8o0k&force=false' \
+            --header "authorization: Bearer $COOLIFY_TOKEN")
+          jq -er '.deployments[0].deployment_uuid // error(.deployments[0].message // "No deployment queued")' <<< "$response"
         env:
           COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
