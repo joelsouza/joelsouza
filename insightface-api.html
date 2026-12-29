@@ -70,52 +70,67 @@
                     <p class="text text-md mb-md">
                         You need Git and Docker. The build downloads the models.
                     </p>
-                    <pre
-                        class="code mb-md"
-                        tabindex="0"
-                        role="region"
-                        aria-label="Commands to run the API"
-                    ><code>git clone https://github.com/joelsouza/insightface-api
+                    <div class="code-block mb-md">
+                        <div class="code-head">
+                            <span>Commands</span>
+                        </div>
+                        <pre
+                            class="code"
+                            tabindex="0"
+                            role="region"
+                            aria-label="Commands to run the API"
+                        ><code>git clone https://github.com/joelsouza/insightface-api
 cd insightface-api
 docker build -t insightface-api .
 docker run -p 5001:5001 insightface-api</code></pre>
+                    </div>
                     <p class="text text-md mb-3xl">
                         The API listens on port 5001. <code>GET /health</code>
                         returns 200 when the models are ready.
                     </p>
 
                     <h2 class="title title-lg mb-md">Call it</h2>
-                    <pre
-                        class="code mb-md"
-                        tabindex="0"
-                        role="region"
-                        aria-label="Example request"
-                    ><code>curl -F "image_file=@photo.jpg" \
+                    <div class="code-block mb-md">
+                        <div class="code-head">
+                            <span>Request</span>
+                        </div>
+                        <pre
+                            class="code"
+                            tabindex="0"
+                            role="region"
+                            aria-label="Example request"
+                        ><code>curl -F "image_file=@photo.jpg" \
   http://localhost:5001/represent</code></pre>
+                    </div>
                     <p class="text text-md mb-md">
                         The response has one item for each face. This one is
                         shortened, and the values are only examples.
                     </p>
-                    <pre
-                        class="code mb-md"
-                        tabindex="0"
-                        role="region"
-                        aria-label="Example response"
-                    ><code>{
-  "embeddings": [
+                    <div class="code-block code-block-output mb-md">
+                        <div class="code-head">
+                            <span>Response</span>
+                        </div>
+                        <pre
+                            class="code"
+                            tabindex="0"
+                            role="region"
+                            aria-label="Example response"
+                        ><code>{
+  <span class="code-key">"embeddings"</span>: [
     {
-      "embedding": [0.123456, -0.456789, ...],
-      "bbox": [100, 150, 200, 300],
-      "keypoints": [[125.4, 210.8], ...],
-      "det_score": 0.89,
-      "gender": null,
-      "age": null
+      <span class="code-key">"embedding"</span>: [0.123456, -0.456789, ...],
+      <span class="code-key">"bbox"</span>: [100, 150, 200, 300],
+      <span class="code-key">"keypoints"</span>: [[125.4, 210.8], ...],
+      <span class="code-key">"det_score"</span>: 0.89,
+      <span class="code-key">"gender"</span>: null,
+      <span class="code-key">"age"</span>: null
     }
   ],
-  "faces_detected": 1,
-  "processing_time_ms": 45.2,
-  "request_id": "1f0c9a7e"
+  <span class="code-key">"faces_detected"</span>: 1,
+  <span class="code-key">"processing_time_ms"</span>: 45.2,
+  <span class="code-key">"request_id"</span>: "1f0c9a7e"
 }</code></pre>
+                    </div>
                     <p class="text text-md mb-3xl">
                         <code>bbox</code> is left, top, right, bottom.
                         <code>keypoints</code> are the eyes, the nose and the

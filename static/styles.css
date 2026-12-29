@@ -239,8 +239,12 @@
         font-size: 0.8125rem;
     }
 
+    .code:focus-visible {
+        outline: 2px solid var(--color-text);
+        outline-offset: -2px;
+    }
+
     .badge:focus-visible,
-    .code:focus-visible,
     .media:focus-visible {
         outline: 2px solid var(--color-text);
         outline-offset: 2px;
@@ -252,11 +256,27 @@
         block-size: auto;
     }
 
+    .code-block {
+        border: 1px solid;
+    }
+
+    .code-head {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+        min-block-size: 2.75rem;
+        padding-inline-start: var(--space-md);
+        font-size: var(--text-base);
+    }
+
     .code {
         overflow-x: auto;
-        padding: var(--space-md);
-        border: 1px solid;
+        padding: var(--space-sm) var(--space-md) var(--space-md);
         font-size: var(--text-base);
+    }
+
+    .code-key {
+        font-weight: 700;
     }
 
     :not(pre) > code {
@@ -286,9 +306,35 @@
         color: var(--color-text);
     }
 
-    .code {
+    .code-block {
+        --code-bg: #000;
         border-color: var(--color-border);
-        background-color: #000;
+        background-color: var(--code-bg);
+    }
+
+    .code-block-output {
+        --code-bg: var(--color-bg);
+    }
+
+    .code-head,
+    .code-block-output .code {
+        color: var(--color-text-muted);
+    }
+
+    .code-key {
+        color: var(--color-text);
+    }
+
+    /* A bar at the edge shows that there is more code on that side. The first
+       two layers move with the code and cover the bar at each end. */
+    .code {
+        --cover: linear-gradient(var(--code-bg) 0 0);
+        --bar: linear-gradient(var(--color-text-muted) 0 0);
+        background:
+            var(--cover) left / 2px 100% no-repeat local,
+            var(--cover) right / 2px 100% no-repeat local,
+            var(--bar) left / 2px 100% no-repeat scroll,
+            var(--bar) right / 2px 100% no-repeat scroll;
     }
 
     :not(pre) > code {
