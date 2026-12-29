@@ -143,13 +143,14 @@ docker run -p 5001:5001 insightface-api</code></pre>
                     <h2 class="title title-lg mb-md">Design choices</h2>
                     <ul class="list-stack text text-md mb-3xl">
                         <li>
-                            Each ONNX session uses one thread. A pool of 4
-                            threads processes the images, so the pool size
-                            controls how many CPUs the models use.
+                            Each ONNX session uses one thread. A pool of
+                            threads processes the images (4 by default), so
+                            the pool size controls how many CPUs the models
+                            use.
                         </li>
                         <li>
-                            Up to 16 more requests can wait. After that, the API
-                            answers 503 with a <code>Retry-After</code> header
+                            By default, up to 16 more requests can wait. After
+                            that, the API answers 503 with a <code>Retry-After</code> header
                             right away.
                         </li>
                         <li>
