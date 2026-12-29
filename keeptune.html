@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="dark" />
+        <title>Keeptune – Joel Souza</title>
+        <meta
+            name="description"
+            content="Keeptune is a browser extension for Chrome and Firefox. It saves the song playing on YouTube or web radio to your Spotify Liked Songs."
+        />
+        <meta name="author" content="Joel Souza" />
+        <link rel="canonical" href="https://joelsouza.com/projects/keeptune" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "SoftwareApplication",
+                        "@id": "https://joelsouza.com/projects/keeptune#app",
+                        "name": "Keeptune",
+                        "description": "Browser extension that saves the song playing on YouTube or web radio to your Spotify Liked Songs.",
+                        "url": "https://joelsouza.com/projects/keeptune",
+                        "sameAs": "https://github.com/joelsouza/keeptune",
+                        "image": "https://joelsouza.com/static/keeptune-demo.jpg",
+                        "applicationCategory": "BrowserApplication",
+                        "softwareRequirements": "Chrome 120 or later, or Firefox 142 or later",
+                        "isAccessibleForFree": true,
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://joelsouza.com/#joel",
+                            "name": "Joel Souza",
+                            "url": "https://joelsouza.com/"
+                        },
+                        "publisher": {
+                            "@id": "https://joelsouza.com/#organization"
+                        }
+                    },
+                    {
+                        "@type": "Organization",
+                        "@id": "https://joelsouza.com/#organization",
+                        "name": "JOEL SCHNORENBERGER DE SOUZA-ME",
+                        "legalName": "JOEL SCHNORENBERGER DE SOUZA-ME",
+                        "taxID": "30.842.602/0001-57",
+                        "url": "https://joelsouza.com/",
+                        "email": "me@joelsouza.com",
+                        "address": {
+                            "@type": "PostalAddress",
+                            "addressLocality": "Teutônia",
+                            "addressRegion": "RS",
+                            "addressCountry": "BR"
+                        }
+                    }
+                ]
+            }
+        </script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Lekton:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/static/styles.css?v=2" />
+        <!-- No analytics here: the privacy page says Keeptune uses none. -->
+    </head>
+    <body>
+        <main class="container container-narrow">
+            <a class="link back-link mb-xl" href="/">Home</a>
+            <article>
+                <header class="section">
+                    <p class="label mb-md">/projects/keeptune</p>
+                    <h1 class="title title-xl mb-md">Keeptune</h1>
+                    <p class="text text-md mb-md">
+                        A browser extension that saves the song playing on
+                        YouTube or web radio to your Spotify Liked Songs.
+                    </p>
+                    <p class="text text-md text-muted mb-xl">
+                        I make it, and my company, JOEL SCHNORENBERGER DE
+                        SOUZA-ME, operates it.
+                    </p>
+                    <!-- When the stores accept Keeptune, change these two links and the paragraph below them. -->
+                    <ul class="list-inline mb-md">
+                        <li>
+                            <a
+                                class="button text text-md"
+                                href="https://github.com/joelsouza/keeptune#install"
+                                >Install on Chrome</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                class="button text text-md"
+                                href="https://github.com/joelsouza/keeptune#install"
+                                >Install on Firefox</a
+                            >
+                        </li>
+                    </ul>
+                    <p class="text text-muted mb-xl">
+                        Keeptune is not in the browser stores yet. For now, both
+                        buttons open the install steps on GitHub, and you need
+                        Node.js to build it. While Spotify reviews the app, only
+                        accounts on a short test list can save songs.
+                    </p>
+                </header>
+
+                <figure class="mb-3xl">
+                    <video
+                        id="demo"
+                        class="media mb-md"
+                        src="/static/keeptune-demo.mp4"
+                        poster="/static/keeptune-demo.jpg"
+                        width="1920"
+                        height="1080"
+                        preload="none"
+                        controls
+                        muted
+                        loop
+                        playsinline
+                        aria-label="Keeptune demo, no sound"
+                        aria-describedby="demo-caption"
+                    ></video>
+                    <!-- HTML alone cannot turn autoplay off for people who prefer reduced motion. -->
+                    <script>
+                        if (
+                            matchMedia("(prefers-reduced-motion: no-preference)")
+                                .matches
+                        )
+                            document.getElementById("demo").autoplay = true;
+                    </script>
+                    <figcaption id="demo-caption" class="text text-muted">
+                        A song plays on a web radio. One click on the button
+                        saves it to Liked Songs. The video has no sound.
+                    </figcaption>
+                </figure>
+
+                <section class="stagger-in">
+                    <h2 class="title title-lg mb-md">How it works</h2>
+                    <ol class="list-stack list-numbered text text-md mb-3xl">
+                        <li>
+                            Play a song on YouTube or a web radio. A small button
+                            shows up on the page.
+                        </li>
+                        <li>
+                            Click the button. The first time, you log in to
+                            Spotify.
+                        </li>
+                        <li>
+                            Keeptune finds the song on Spotify and adds it to your
+                            Liked Songs. If there is no clear match, it saves
+                            nothing.
+                        </li>
+                    </ol>
+
+                    <h2 class="title title-lg mb-md">Good to know</h2>
+                    <ul class="list-stack text text-md mb-3xl">
+                        <li>
+                            It reads the title and artist of the song on the page.
+                            On YouTube it also reads the channel name and the
+                            video category.
+                        </li>
+                        <li>
+                            It sends the title and artist to Spotify only after
+                            you click. It sends data to no one else.
+                        </li>
+                        <li>
+                            It does not play music, capture audio, download songs
+                            or show lyrics.
+                        </li>
+                        <li>It is free. It has no ads and no server.</li>
+                        <li>
+                            If you saved a song by mistake, click Undo on the card
+                            that shows up after the save.
+                        </li>
+                        <li>
+                            To disconnect Spotify, click the Keeptune icon in the
+                            browser. This deletes your login from the browser.
+                        </li>
+                        <li>
+                            The radio must show the song name on the page or in
+                            the browser media controls. Players inside an iframe
+                            do not work.
+                        </li>
+                    </ul>
+
+                    <h2 class="title title-lg mb-md">Links</h2>
+                    <ul class="list-stack text text-md mb-xl">
+                        <li>
+                            <a
+                                class="link link-light"
+                                href="https://github.com/joelsouza/keeptune"
+                                >Source code on GitHub</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                class="link link-light"
+                                href="/projects/keeptune/privacy"
+                                >Terms and privacy</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                class="link link-light"
+                                href="mailto:me@joelsouza.com"
+                                >me@joelsouza.com</a
+                            >
+                        </li>
+                    </ul>
+                    <p class="text text-muted">
+                        Keeptune is not made or endorsed by Spotify.
+                    </p>
+                </section>
+            </article>
+        </main>
+        <footer class="container container-narrow footer">
+            <p class="text text-sm text-muted">
+                JOEL SCHNORENBERGER DE SOUZA-ME · CNPJ 30.842.602/0001-57 ·
+                Teutônia, RS, Brazil ·
+                <a class="link" href="mailto:me@joelsouza.com"
+                    >me@joelsouza.com</a
+                >
+            </p>
+        </footer>
+    </body>
+</html>

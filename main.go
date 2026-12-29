@@ -15,6 +15,7 @@ func main() {
 	pages := map[string]string{
 		"":                           "./index.html",
 		"/uses":                      "./uses.html",
+		"/projects/keeptune":         "./keeptune.html",
 		"/projects/keeptune/privacy": "./keeptune-privacy.html",
 	}
 
