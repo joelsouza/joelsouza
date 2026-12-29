@@ -60,7 +60,7 @@
             href="https://fonts.googleapis.com/css2?family=Lekton:wght@400;700&display=swap"
             rel="stylesheet"
         />
-        <link rel="stylesheet" href="/static/styles.css?v=2" />
+        <link rel="stylesheet" href="/static/styles.css?v=3" />
         <!-- No analytics here: the privacy page says Keeptune uses none. -->
     </head>
     <body>
@@ -70,34 +70,40 @@
                 <header class="section">
                     <p class="label mb-md">/projects/keeptune</p>
                     <h1 class="title title-xl mb-md">Keeptune</h1>
-                    <p class="text text-md mb-md">
+                    <p class="text text-md mb-xl">
                         A browser extension that saves the song playing on
                         YouTube or web radio to your Spotify Liked Songs.
-                    </p>
-                    <p class="text text-md text-muted mb-xl">
-                        I make it, and my company, JOEL SCHNORENBERGER DE
-                        <span class="nowrap">SOUZA-ME</span>, operates it.
                     </p>
                     <!-- When the stores accept Keeptune, change these two links and the paragraph below them. -->
                     <ul class="list-inline mb-md">
                         <li>
                             <a
-                                class="button text text-md"
+                                class="logo-link"
                                 href="https://github.com/joelsouza/keeptune#install"
-                                >Install on Chrome</a
-                            >
+                                title="Install on Chrome"
+                                ><img
+                                    src="/static/chrome.svg"
+                                    alt="Install on Chrome"
+                                    width="56"
+                                    height="56"
+                            /></a>
                         </li>
                         <li>
                             <a
-                                class="button text text-md"
+                                class="logo-link"
                                 href="https://github.com/joelsouza/keeptune#install"
-                                >Install on Firefox</a
-                            >
+                                title="Install on Firefox"
+                                ><img
+                                    src="/static/firefox.svg"
+                                    alt="Install on Firefox"
+                                    width="56"
+                                    height="56"
+                            /></a>
                         </li>
                     </ul>
                     <p class="text text-muted mb-xl">
                         Keeptune is not in the browser stores yet. For now, both
-                        buttons open the install steps on GitHub, and you need
+                        logos open the install steps on GitHub, and you need
                         Node.js to build it. Firefox removes it when you close
                         the browser. Until Spotify approves the app, only
                         accounts on a short test list can save songs.

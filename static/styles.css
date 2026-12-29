@@ -212,17 +212,26 @@
         text-transform: uppercase;
     }
 
-    .button {
-        display: inline-block;
-        padding: var(--space-sm) var(--space-md);
-        border: 1px solid currentColor;
-        text-decoration: none;
-        transition:
-            color var(--transition),
-            background-color var(--transition);
+    .logo-link {
+        display: block;
+        transition: transform var(--transition);
     }
 
-    .button:focus-visible,
+    .logo-link > img {
+        display: block;
+    }
+
+    .logo-link:hover {
+        transform: translateY(-3px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .logo-link:hover {
+            transform: none;
+        }
+    }
+
+    .logo-link:focus-visible,
     .media:focus-visible {
         outline: 2px solid var(--color-text);
         outline-offset: 2px;
@@ -248,15 +257,6 @@
     .link:hover,
     .link:focus-visible {
         color: var(--color-text);
-    }
-
-    .button {
-        color: var(--color-text);
-    }
-
-    .button:hover {
-        background-color: var(--color-text);
-        color: var(--color-bg);
     }
 
     .link-light {
