@@ -33,8 +33,11 @@ jobs:
 
       - name: Trigger Coolify Deployment
         run: |
-          curl --request GET \
+          curl --silent --show-error --fail-with-body \
+            --connect-timeout 10 \
+            --retry 5 --retry-delay 5 --retry-connrefused \
+            --request GET \
             --url 'https://coolify.uispace.co/api/v1/deploy?uuid=pg4g48wwwck8ck8koc0gs84o&force=false' \
-            --header 'authorization: Bearer ${{ secrets.COOLIFY_TOKEN }}'
+            --header "authorization: Bearer $COOLIFY_TOKEN"
         env:
           COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
